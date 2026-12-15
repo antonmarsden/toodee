@@ -488,7 +488,19 @@ mod toodee_tests {
         let mut toodee = TooDee::init(0, 0, 0u32);
         toodee.col_mut(0);
     }
-    
+
+    #[test]
+    #[should_panic(expected = "left == right")]
+    fn new_bad_dimensions() {
+        let _ : TooDee<u32> = TooDee::new(0, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "left == right")]
+    fn new_bad_dimensions_2() {
+        let _ : TooDee<u32> = TooDee::new(1, 0);
+    }
+
     
     #[test]
     fn insert_row() {
